@@ -1,121 +1,211 @@
-# 🛒 SepetRotası AI
+<p align="center">
+  <img src="assets/images/icon.png" alt="SepetRotası AI application icon" width="120" />
+</p>
 
-> **Yapay Zekâ Destekli, Konum Farkındalıklı Akıllı Alışveriş ve Rota Asistanı**
+<h1 align="center">SepetRotası AI</h1>
 
-SepetRotası AI, kullanıcıların alışveriş listelerini yapay zekâ ile analiz ederek bütçelerini ve zamanlarını koruyan akıllı bir mobil alışveriş asistanıdır. Kullanıcılar el yazısı listelerini veya eski fişlerini kameradan çekerek sisteme yükler; entegre Gemini AI bu ürünleri otomatik olarak tanır, yazım hatalarını tolere eder ve 4 büyük marketin (BİM, A101, ŞOK, Migros) güncel fiyatlarıyla karşılaştırır. Uygulama, canlı GPS verisi ve OpenStreetMap API'si ile kullanıcının çevresindeki en yakın market şubelerini tespit ederek **"En Ucuz"**, **"En Yakın"** ve **"En Dengeli"** olmak üzere üç farklı stratejik alışveriş planı sunar ve seçilen rotayı harita üzerinde çizer.
+<p align="center"><strong>AI-powered, location-aware grocery shopping and route planning assistant</strong></p>
 
----
+<p align="center">
+  <img src="https://img.shields.io/badge/React%20Native-0.81-20232A?logo=react&amp;logoColor=61DAFB" alt="React Native 0.81" />
+  <img src="https://img.shields.io/badge/Expo-SDK%2054-000020?logo=expo&amp;logoColor=white" alt="Expo SDK 54" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&amp;logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/Gemini-Flash-4285F4?logo=googlegemini&amp;logoColor=white" alt="Gemini Flash" />
+  <img src="https://img.shields.io/badge/OpenStreetMap-7EBC6F?logo=openstreetmap&amp;logoColor=white" alt="OpenStreetMap" />
+</p>
 
-## ✨ Öne Çıkan Özellikler
+<p align="center">
+  <a href="#features">Features</a> · <a href="#application-flow">Application flow</a> · <a href="#architecture">Architecture</a> · <a href="#getting-started">Getting started</a> · <a href="#current-limitations">Limitations</a>
+</p>
 
-| Özellik | Açıklama |
-|---|---|
-| 🧠 **AI Görüntü & Metin Analizi** | Fiş, el yazısı liste veya serbest metin girişini Gemini AI ile analiz eder, yazım hatalarını düzeltir ve ürünleri katalogla eşleştirir. |
-| 📍 **Canlı Konum & Market Tarama** | GPS ile kullanıcının anlık konumunu alır, OpenStreetMap Nominatim API ile çevredeki market şubelerini gerçek zamanlı tarar ve mesafeleri hesaplar. |
-| 💰 **Çoklu Plan Karşılaştırma** | Her analiz sonucunda "En Ucuz", "En Yakın" ve "En Dengeli" olmak üzere üç farklı alışveriş planı sunar; her planın ürün detayları, toplam tutar ve tahmini tasarruf bilgisi gösterilir. |
-| 🗺️ **Harita & Rota Çizimi** | `react-native-maps` ile canlı harita üzerinde kullanıcı konumu ve market şubesi arasında rota çizer, Google Haritalar ile yol tarifi başlatır. |
-| 🚶 **Ulaşım Modu Seçimi** | Yürüyüş, bisiklet ve araç modları arasında geçiş yapılabilir; her mod için mesafeye göre süre hesaplaması otomatik yapılır. |
-| ♻️ **Sürdürülebilirlik & Oyunlaştırma** | Yürüyüş veya bisiklet tercih eden kullanıcılara "Eco Bonus" çarpanıyla ekstra topluluk puanı verilir. Tasarruf miktarına göre ek rozetler kazandırılır. |
-| 🛡️ **Akıllı Fallback Algoritması** | API çökmesi veya market verisi bulunmayan bölgelerde, kullanıcının mevcut konumuna göre trigonometrik simülasyon koordinatları üreterek uygulamanın her koşulda çökmeden çalışmasını garanti eder. |
-| 🔁 **Rate-Limit Toleransı** | 429 (Too Many Requests) ve 503 (Service Unavailable) hatalarını yakalar, otomatik retry mekanizması ile kesintisiz deneyim sağlar. |
+## Overview
 
----
+SepetRotası AI is a Turkish-language mobile application developed for a hackathon. It helps users turn a grocery list into shopping plans by combining multimodal AI, a local product catalog, and location-aware market discovery. Users can enter text, photograph a receipt or handwritten list, or select products manually. Gemini matches the input to catalog products and generates shopping plans based on sample prices and estimated distances.
 
-## 🚀 Teknoloji Yığını (Tech Stack)
+The application focuses on four Turkish supermarket chains: BİM, A101, ŞOK, and Migros. It also includes a route preview and a gamified points estimate that encourages walking and cycling.
 
-```
-React Native + Expo SDK 54 (React 19)
-├── Expo Router ─────────── Dosya tabanlı sayfa yönlendirme
-├── Google Gemini Flash API ─ Görüntü & metin tabanlı yapay zekâ analizi
-├── react-native-maps ────── Harita görselleştirme ve rota çizimi
-├── expo-location ────────── GPS konum servisleri
-├── OpenStreetMap Nominatim ─ Çevresel market arama (reverse geocoding)
-├── expo-image-picker ────── Kamera ile fiş/liste fotoğrafı çekme
-├── Lucide React Native ──── Modern ikon kütüphanesi
-└── React Native Reanimated ─ Akıcı animasyonlar ve geçişler
-```
+| 16 catalog products | 4 supermarket chains | 3 input methods | 4 plan options |
+| :---: | :---: | :---: | :---: |
+| Local sample prices | Market comparison | Text, camera, catalog | Cheapest, alternative, nearest, balanced |
 
----
+> **Prototype status:** Prices are bundled sample data, not live supermarket prices. Branch locations can come from local records, Nominatim results, or simulated fallback coordinates. The app is a hackathon prototype, not a production navigation or price verification service.
 
-## 📱 Uygulama Akışı
+## Features
 
-```
-┌─────────────┐     ┌──────────────┐     ┌──────────────────┐     ┌─────────────────┐
-│  📝 Liste   │────▶│  🧠 AI       │────▶│  📊 Akıllı       │────▶│  🗺️ Rota &     │
-│  Oluştur    │     │  Analiz      │     │  Plan Raporu     │     │  Puan Detay     │
-│             │     │              │     │                  │     │                 │
-│ • Metin yaz │     │ • Ürün tanıma│     │ • En Ucuz        │     │ • Canlı harita  │
-│ • Fotoğraf  │     │ • Fiyat      │     │ • En Yakın       │     │ • Süre hesabı   │
-│ • Katalog   │     │   hesaplama  │     │ • En Dengeli     │     │ • Eco puanlar   │
-└─────────────┘     └──────────────┘     └──────────────────┘     └─────────────────┘
-```
+| Feature | Implementation |
+| --- | --- |
+| Multimodal list analysis | Google Gemini Flash processes text and camera images and returns JSON with matched and unmatched products. |
+| Shopping list management | Add catalog products, change quantities, remove products, and clear the list. |
+| Product discovery | Search the local catalog and compare market-specific brands, sample prices, and estimated distances. |
+| AI-generated shopping plans | Cheapest, second-cheapest alternative, nearest, and balanced options with item details and a Turkish summary. |
+| Location-aware discovery | Foreground GPS permission, reverse geocoding, bundled branch locations, and bounded Nominatim searches outside local coverage. |
+| Map preview | User and market markers with a straight-line polyline using react-native-maps. |
+| External directions | Open Google Maps directions for walking, cycling, or driving. |
+| Gamification | Estimated shopping points, travel-mode multipliers, eco bonus, and savings bonus. |
+| Error handling | Retry handling for Gemini HTTP 429/503 responses and network failures, with user-facing alerts. |
 
----
+## Application flow
 
-## 🏗️ Proje Yapısı
-
-```
-src/
-├── app/                        # Expo Router sayfa dosyaları
-│   ├── (tabs)/                 # Ana tab navigasyonu
-│   │   ├── _layout.js          # Tab bar yapılandırması
-│   │   ├── index.js            # Liste oluşturma (Ana Ekran)
-│   │   ├── planlar.js          # AI analiz sonuçları ve plan kartları
-│   │   ├── kesfet.js           # Katalog tarama ve fiyat karşılaştırma
-│   │   └── hesabim.js          # Kullanıcı profili ve ayarlar
-│   ├── _layout.js              # Root layout ve context provider
-│   ├── liste-yaz.js            # Serbest metin ile liste girişi
-│   ├── kategori-sec.js         # Kategoriden ürün seçme ekranı
-│   └── plan-detay/
-│       └── [type].js           # Harita, rota çizimi ve puan hesaplama
-├── context/
-│   └── ShoppingPlanContext.js  # Global state yönetimi, AI entegrasyonu, konum servisleri
-└── data/
-    ├── catalog.js              # 16 ürünlük market fiyat katalogu (BİM, A101, ŞOK, Migros)
-    └── market_locations.js     # İstanbul market şube koordinatları ve mesafe hesaplama
+```mermaid
+flowchart TD
+    A[Create shopping list] --> B[Text input]
+    A --> C[Camera capture]
+    A --> D[Catalog selection]
+    B --> E[Gemini analysis]
+    C --> E
+    D --> E
+    E --> F[Matched products and AI-generated plans]
+    F --> G[Select a shopping plan]
+    G --> H[Map preview and travel mode]
+    H --> I[Estimated points and external directions]
 ```
 
----
+### Main screens
 
-## 🛠️ Kurulum ve Çalıştırma
+| Screen | Route | Description |
+| --- | --- | --- |
+| Liste (List) | `/` | Choose text, camera, or catalog input. |
+| Planlar (Plans) | `/planlar` | Review detected products, unmatched items, AI summary, and market plans. |
+| Keşfet (Explore) | `/kesfet` | Browse products and compare sample prices across markets. |
+| Hesabım (Account) | `/hesabim` | Profile and settings interface. |
+| Text entry | `/liste-yaz` | Enter a free-form shopping list. |
+| Category selection | `/kategori-sec` | Add products from the catalog. |
+| Plan detail | `/plan-detay/[type]` | Review estimated distance, travel mode, route preview, and points. |
 
-**Gereksinimler:** Node.js (v18+), npm, Expo Go uygulaması (telefonda)
+The four plan options are generated by Gemini using the catalog and available distance information. They are not the output of a separately validated mathematical optimization engine.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Expo Router screens] <--> B[ShoppingPlanContext]
+    C[Local product catalog] --> B
+    D[Bundled branch coordinates] --> B
+    E[Expo Location] --> B
+    B <-->|Bounded branch search| F[OSM Nominatim]
+    B <-->|Text, image and JSON response| G[Gemini Flash API]
+    B --> H[Shopping plans]
+    H --> I[Map markers and distance estimates]
+    I --> J[Google Maps directions]
+```
+
+The current repository contains a mobile client only. React Context manages the shopping list, analysis result, location, and market distance state. The client communicates directly with external APIs; no separate backend or database is included.
+
+### Data and location handling
+
+- `src/data/catalog.js` contains 16 products with units, categories, and four market-specific brand/price options.
+- `src/data/market_locations.js` contains 16 bundled branch records in Istanbul and a Haversine distance function.
+- If location permission is denied or acquisition fails, the application uses a default location in Kadıköy, Istanbul.
+- When the nearest bundled BİM location is more than 5 km away, the application searches Nominatim for the four chains within a bounded area and selects nearby results.
+- Missing branch results are filled using simulated coordinates around the current location for demonstration purposes. These coordinates do not establish that a real store exists there.
+
+Distance estimates are straight-line distances. Travel times are approximated using fixed travel speeds; the in-app polyline does not follow the road network. Google Maps is opened separately for directions.
+
+### AI integration
+
+`ShoppingPlanContext.js` sends the shopping list or base64-encoded camera image, local catalog, location label, and market distance information to the Gemini REST API using the `gemini-flash-latest` model alias. The response is requested in JSON format and parsed into matched products, unmatched items, summary, and shopping plans.
+
+Gemini requests use a low temperature and include retry handling for rate limits, service unavailability, and network errors. Returned product IDs are resolved against the local catalog, but generated prices and plan totals are not independently validated.
+
+## Technology stack
+
+| Layer | Technologies |
+| --- | --- |
+| Mobile | React Native 0.81.5, React 19.1, Expo SDK 54 |
+| Language | JavaScript (JSX) |
+| Navigation | Expo Router 6 |
+| State management | React Context and hooks |
+| AI | Google Gemini Flash REST API |
+| Location | Expo Location, OpenStreetMap Nominatim, Haversine distance |
+| Maps | react-native-maps, Google Maps direction links |
+| Camera | Expo Image Picker |
+| UI | Lucide React Native, React Native animations |
+| Data | Bundled JavaScript product and branch catalogs |
+
+## Getting started
+
+### Prerequisites
+
+- Node.js version compatible with Expo SDK 54 (for example, Node.js 22)
+- npm
+- A compatible Android or iOS device or emulator, with Expo Go or an appropriate development build
+- Internet access for AI analysis, location search, and external maps
+- A Gemini API key for AI analysis
+
+### 1. Clone and install
 
 ```bash
-# 1. Depoyu klonlayın
-git clone https://github.com/KULLANICI_ADIN/sepet-rotasi.git
+git clone https://github.com/beytullahatasoy/sepet-rotasi.git
 cd sepet-rotasi
-
-# 2. Bağımlılıkları yükleyin
 npm install --legacy-peer-deps
+```
 
-# 3. Ortam değişkenlerini ayarlayın
-#    Proje kök dizininde bir .env dosyası oluşturun:
-echo "EXPO_PUBLIC_GEMINI_API_KEY=buraya_kendi_api_anahtarinizi_yazin" > .env
+### 2. Configure Gemini
 
-# 4. Uygulamayı başlatın
+Create a `.env` file in the repository root:
+
+```dotenv
+EXPO_PUBLIC_GEMINI_API_KEY=your_gemini_api_key
+```
+
+A development key can be obtained from [Google AI Studio](https://aistudio.google.com/apikey).
+
+**Use a restricted development key only.** Expo public environment variables are embedded in client builds and must not be treated as secret storage. Keep the `.env` file out of version control. A production implementation should move AI requests and credentials to a backend.
+
+### 3. Start the mobile app
+
+```bash
 npm start
 ```
 
-> 📲 Terminal çıktısındaki QR kodu Expo Go uygulamasıyla tarayarak projeyi telefonunuzda çalıştırabilirsiniz.
+Scan the QR code with a compatible Expo client or select an available emulator. Grant camera and foreground location permissions when using those features. Native map compatibility depends on the selected runtime and platform.
 
----
+Other package scripts:
 
-## 🔑 API Anahtarı Alma
+```bash
+npm run android
+npm run ios
+npm run lint
+```
 
-1. [Google AI Studio](https://aistudio.google.com/apikey) adresine gidin.
-2. "Create API Key" butonuna tıklayın.
-3. Oluşan anahtarı kopyalayıp `.env` dosyasına yapıştırın.
+## Repository structure
 
----
+```text
+sepet-rotasi/
+├── assets/                    # Original app icons, logos, and image assets
+│   └── images/
+├── src/
+│   ├── app/
+│   │   ├── (tabs)/            # List, plans, explore, and account screens
+│   │   ├── _layout.js         # Root layout and context provider
+│   │   ├── liste-yaz.js       # Free-form list entry
+│   │   ├── kategori-sec.js    # Catalog selection
+│   │   ├── plan-detay/
+│   │   │   └── [type].js      # Map preview, travel mode, and points
+│   │   └── rota-puan/
+│   │       └── [type].js      # Route points detail interface
+│   ├── context/
+│   │   └── ShoppingPlanContext.js
+│   └── data/
+│       ├── catalog.js         # Sample product and price catalog
+│       └── market_locations.js # Branch records and distance function
+├── app.json                   # Expo application configuration
+├── package.json               # Dependencies and scripts
+└── README.md
+```
 
-## 🔐 Güvenlik
+## Current limitations
 
-- `.env` dosyası `.gitignore` ile korunmaktadır ve depoya yüklenmez.
-- API anahtarlarını asla doğrudan kod içerisine yazmayın; ortam değişkenleri (`process.env`) üzerinden erişin.
+- Prices, brands, availability, and savings estimates are not synchronized with live supermarket systems.
+- Simulated fallback coordinates may represent nonexistent branches; they must not be relied upon for real-world navigation.
+- AI-generated calculations and plan selections may contain errors. Full schema validation and deterministic price calculation are not implemented.
+- The in-app map shows a straight-line preview rather than turn-by-turn routing.
+- The account and community interfaces are prototype features; no authenticated user service or persistent rewards backend is included.
+- Gemini requests are made directly from the mobile client. Client-side API keys and externally transmitted list/photo/location information require additional security and privacy controls before production use.
+- External services may impose quotas, access restrictions, or usage-policy requirements. Production use would require reviewing the relevant terms, attribution, and rate limits.
 
----
+## Project status
 
-## 📄 Lisans
+Developed as a hackathon prototype demonstrating multimodal AI, mobile shopping workflows, location-aware discovery, and route-based gamification.
 
-Bu proje hackathon katılımı amacıyla geliştirilmiştir. Tüm hakları saklıdır.
+All rights reserved, consistent with the original repository README.
